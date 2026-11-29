@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cjw7nosu4yuix"]
+[gd_scene load_steps=19 format=3 uid="uid://cjw7nosu4yuix"]
 
 [ext_resource type="Script" uid="uid://cahccvix1vocc" path="res://screens/game.gd" id="1_6ydpi"]
 [ext_resource type="Texture2D" uid="uid://cgegnmqr5hh1r" path="res://assets/img/icons/rem.png" id="2_3ciuf"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2xfaroim1vl" path="res://components/dialogs/npc-dialog.tscn" id="10_dpnst"]
 [ext_resource type="PackedScene" uid="uid://uyxbqeiojyvw" path="res://components/chars/char-portrait.tscn" id="11_l3exe"]
 [ext_resource type="PackedScene" uid="uid://dbl3cy7660stb" path="res://components/dialogs/wide-dialog.tscn" id="11_okr7b"]
+[ext_resource type="PackedScene" uid="uid://uh72re3odpk6" path="res://data/maps/test_map.tscn" id="12_5qun0"]
 [ext_resource type="PackedScene" uid="uid://c1n1on7n7yp3d" path="res://components/chars/character_view.tscn" id="12_s1lue"]
 [ext_resource type="PackedScene" uid="uid://dtgtfrqvw07rn" path="res://components/quests/quest_view.tscn" id="13_w0xem"]
 
@@ -206,7 +207,7 @@ stretch = true
 
 [node name="V" type="SubViewport" parent="PC/VC"]
 handle_input_locally = false
-size = Vector2i(532, 380)
+size = Vector2i(2, 2)
 render_target_update_mode = 4
 
 [node name="Party" type="Marker3D" parent="PC/VC/V"]
@@ -224,6 +225,8 @@ omni_range = 2.752
 omni_attenuation = 1.043
 
 [node name="CurrentMap" type="Node3D" parent="PC/VC/V"]
+
+[node name="TestMap" parent="PC/VC/V/CurrentMap" instance=ExtResource("12_5qun0")]
 
 [node name="Characters" type="HBoxContainer" parent="."]
 layout_direction = 2

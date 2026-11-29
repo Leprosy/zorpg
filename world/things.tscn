@@ -1,24 +1,29 @@
-[gd_scene load_steps=10 format=3 uid="uid://dna3p70giokes"]
+[gd_scene load_steps=12 format=3 uid="uid://dna3p70giokes"]
 
 [ext_resource type="Texture2D" uid="uid://ksc8yinmnao5" path="res://assets/img/map/thing3.png" id="1_0gyqg"]
 [ext_resource type="Texture2D" uid="uid://dg1j28nasxqk5" path="res://assets/img/map/thing1.png" id="2_0gyqg"]
-[ext_resource type="Texture2D" uid="uid://61rfdlppai6o" path="res://assets/img/map/thing2.png" id="2_2w0fq"]
+[ext_resource type="Texture2D" uid="uid://61rfdlppai6o" path="res://assets/img/map/thing2.png" id="2_6ss0v"]
 [ext_resource type="Shader" uid="uid://c1m4gvwkms5t4" path="res://resources/shaders/animated_sprite.gdshader" id="3_2w0fq"]
+[ext_resource type="Texture2D" uid="uid://wc46q0oj1nbo" path="res://assets/img/map/thing4.png" id="5_gh27h"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_vmnmm"]
 size = Vector2(0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh27h"]
-transparency = 1
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
 albedo_texture = ExtResource("2_0gyqg")
 texture_filter = 0
 billboard_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ss0v"]
-transparency = 1
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
-albedo_texture = ExtResource("2_2w0fq")
+albedo_texture = ExtResource("2_6ss0v")
 texture_filter = 0
 billboard_mode = 1
 
@@ -34,6 +39,15 @@ shader_parameter/total_frames = 20
 [sub_resource type="QuadMesh" id="QuadMesh_gh27h"]
 material = SubResource("ShaderMaterial_6ss0v")
 size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui402"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("5_gh27h")
+texture_filter = 0
+billboard_mode = 1
 
 [node name="Things" type="Node3D"]
 
@@ -51,4 +65,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_6ss0v")
 
 [node name="Thing3" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0)
+visible = false
 mesh = SubResource("QuadMesh_gh27h")
+
+[node name="Thing4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0)
+visible = false
+mesh = SubResource("QuadMesh_vmnmm")
+surface_material_override/0 = SubResource("StandardMaterial3D_ui402")

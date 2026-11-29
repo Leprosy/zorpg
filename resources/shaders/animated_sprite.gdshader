@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_disabled, depth_draw_opaque;
 
 uniform sampler2D tileset_texture : source_color, filter_nearest;
 
@@ -46,4 +46,5 @@ void fragment() {
     vec4 tex_color = texture(tileset_texture, final_uv);
     ALBEDO = tex_color.rgb;
     ALPHA = tex_color.a;
+    ALPHA_SCISSOR_THRESHOLD = 0.5;
 }
