@@ -16,7 +16,7 @@ func _ready() -> void:
         portrait.custom_minimum_size.x = 84
         $Characters.add_child(portrait)
         portrait.set_face(character.portrait)
-        portrait.connect("gui_input", self._on_portrait_click.bind(character))
+        portrait.connect("gui_input", self._on_portrait_pressed.bind(character))
     self.load_map("test_map")
 
 
@@ -38,8 +38,8 @@ func camera_shake(magnitude: float) -> void:
         await get_tree().process_frame
     camera.transform = initial_transform # Reset back to the original transform
 
-func is_viewing_stats() -> bool:
-    return $CharacterView.visible or $QuestView.visible
+func is_playing() -> bool:
+    return $PC.visible and not self.is_scripting
 
 func load_map(id: String) -> void:
     var map = $PC/VC/V/CurrentMap.get_children() as Array[GameMap]
@@ -72,7 +72,7 @@ func _on_turn_right_pressed() -> void:
     self._execute_turn(-1)
 
 func _execute_move(direction: Vector3) -> void:
-    if is_scripting or self.is_viewing_stats():
+    if not self.is_playing():
         return
     var party = $PC/VC/V/Party
     var new_position = party.global_position + direction * SPEED
@@ -91,7 +91,7 @@ func _execute_move(direction: Vector3) -> void:
         self.script_runner = null
 
 func _execute_turn(direction: int) -> void:
-    if is_scripting or self.is_viewing_stats():
+    if not self.is_playing():
         return
     var party = $PC/VC/V/Party
     var tween = get_tree().create_tween()
@@ -117,16 +117,18 @@ func _on_pc_gui_input(event: InputEvent) -> void:
                 self.is_scripting = true
             self.script_runner.run()
 
-func _on_portrait_click(event: InputEvent, data: Character):
-    if is_scripting or $QuestView.visible:
+func _on_portrait_pressed(event: InputEvent, data: Character):
+    if self.is_scripting or $QuestView.visible:
         return
     if event is InputEventMouseButton and not event.pressed:
+        $PC.hide()
         $CharacterView.show()
         $CharacterView.set_data(data)
 
 func _on_quests_pressed() -> void:
-    if is_scripting or self.is_viewing_stats():
+    if not self.is_playing():
         return
+    $PC.hide()
     $QuestView.show()
     $QuestView.set_data(self.app_root.state)
 

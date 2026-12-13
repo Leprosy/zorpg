@@ -269,6 +269,13 @@ visible = false
 [node name="QuestView" parent="." instance=ExtResource("13_w0xem")]
 visible = false
 
+[node name="ShopView" type="PanelContainer" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 28.0
+offset_right = 560.0
+offset_bottom = 412.0
+
 [connection signal="pressed" from="CommandButtons/Button7" to="." method="_on_button_7_pressed"]
 [connection signal="pressed" from="CommandButtons/Button8" to="." method="_on_button_8_pressed"]
 [connection signal="pressed" from="CommandButtons/Button9" to="." method="_on_quests_pressed"]

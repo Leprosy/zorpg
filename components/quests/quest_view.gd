@@ -51,6 +51,7 @@ func _on_item_pressed(event: InputEvent, data: QuestItem, index: int) -> void:
         grid.get_children()[self.selected_item_index].set_selected(true)
 
 func _on_close_pressed() -> void:
+    self.get_parent().get_node('PC').show()
     self.hide()
 
 func _on_all_pressed() -> void:
