@@ -207,7 +207,7 @@ stretch = true
 
 [node name="V" type="SubViewport" parent="PC/VC"]
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(532, 380)
 render_target_update_mode = 4
 
 [node name="Party" type="Marker3D" parent="PC/VC/V"]

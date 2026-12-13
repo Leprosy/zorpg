@@ -7,7 +7,7 @@ const MOVE_DURATION = 0.075
 
 var char_portrait_scene = preload("res://components/chars/char-portrait.tscn")
 var is_scripting = false
-var script_runner: Runner
+var script_runner: ScriptRunner
 
 func _ready() -> void:
     var state = self.app_root.state
@@ -41,6 +41,16 @@ func camera_shake(magnitude: float) -> void:
 func is_viewing_stats() -> bool:
     return $CharacterView.visible or $QuestView.visible
 
+func load_map(id: String) -> void:
+    var map = $PC/VC/V/CurrentMap.get_children() as Array[GameMap]
+    if len(map):
+        map[0].queue_free()
+    var res = load("res://data/maps/%s.tscn" % id)
+    var inst = res.instantiate()
+    $PC/VC/V/CurrentMap.add_child(inst)
+    # Position of the party. TODO: this can come from map metadata?
+    $PC/VC/V/Party.position.x = 0
+    $PC/VC/V/Party.position.z = 0
 
 ## Movement functions
 func _on_forward_pressed() -> void:
@@ -76,7 +86,7 @@ func _execute_move(direction: Vector3) -> void:
     await tween.finished
     var script = get_map().get_cell_script(new_position)
     if len(script):
-        self.script_runner = Runner.new(script, self)
+        self.script_runner = ScriptRunner.new(script, self)
     else:
         self.script_runner = null
 
@@ -120,92 +130,7 @@ func _on_quests_pressed() -> void:
     $QuestView.show()
     $QuestView.set_data(self.app_root.state)
 
-## Script calls - TODO refactor these into another module?
-func show_npc_dialog(title: String, content: String, npc: int) -> void:
-    $NpcDialog.show_content(title, content, npc)
 
-func hide_npc_dialog() -> void:
-    $NpcDialog.hide()
-
-func show_wide_dialog(content: String) -> void:
-    $WideDialog.show_content(content)
-
-func hide_wide_dialog() -> void:
-    $WideDialog.hide()
-
-func show_confirm_dialog() -> void:
-    $CommandButtons.hide()
-    $ConfirmButtons.show()
-
-func hide_confirm_dialog() -> void:
-    $CommandButtons.show()
-    $ConfirmButtons.hide()
-
-func add_quest(id: String, desc: String) -> void:
-    var state = self.app_root.state
-    state.add_quest(id, desc)
-
-func has_quest(id: String, yes: int, no: int) -> void:
-    var state = self.app_root.state
-    if state.has_quest(id):
-        self.script_runner.set_pointer(yes)
-    else:
-        self.script_runner.set_pointer(no)
-
-func has_completed_quest(id: String, yes: int, no: int) -> void:
-    var state = self.app_root.state
-    if state.has_completed_quest(id):
-        self.script_runner.set_pointer(yes)
-    else:
-        self.script_runner.set_pointer(no)
-
-func update_quest(id: String, status: Quest.Status) -> void:
-    var state = self.app_root.state
-    state.update_quest(id, status)
-
-func add_quest_item(id: String, desc: String, icon: int) -> void:
-    var state = self.app_root.state
-    state.add_quest_item(id, desc, icon)
-
-func has_quest_item(id: String, yes: int, no: int) -> void:
-    var state = self.app_root.state
-    if state.has_quest_item(id):
-        self.script_runner.set_pointer(yes)
-    else:
-        self.script_runner.set_pointer(no)
-
-func has_quest_item_count(id: String, count: int, yes: int, no: int) -> void:
-    var state = self.app_root.state
-    if state.has_quest_item_count(id, count):
-        self.script_runner.set_pointer(yes)
-    else:
-        self.script_runner.set_pointer(no)
-
-func update_quest_item(id: String, count: int) -> void:
-    var state = self.app_root.state
-    state.update_quest_item(id, count)
-
-func load_map(id: String) -> void:
-    self.show_wide_dialog("Loading map...")
-    var map = $PC/VC/V/CurrentMap.get_children() as Array[GameMap]
-    if len(map):
-        map[0].queue_free()
-    var res = load("res://data/maps/%s.tscn" % id)
-    var inst = res.instantiate()
-    $PC/VC/V/CurrentMap.add_child(inst)
-    # Position of the party. TODO: this can come from map metadata?
-    $PC/VC/V/Party.position.x = 0
-    $PC/VC/V/Party.position.z = 0
-    self.hide_wide_dialog()
-
-func if_confirm(yes: int, no: int) -> void:
-    if self.script_runner.current_cond:
-        self.script_runner.set_pointer(yes)
-    else:
-        self.script_runner.set_pointer(no)
-
-func exit_script() -> void:
-    self.script_runner.set_pointer(-1)
 
 # Debug
 func _on_button_8_pressed() -> void:

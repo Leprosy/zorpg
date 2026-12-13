@@ -1,10 +1,11 @@
-class_name Runner
+class_name ScriptRunner
 
 var script_data: Array
 var game: Screen
 var run_next: bool
 var pointer: int
 var current_cond: bool
+var script_calls: ScriptCalls
 
 static var inmediate = [ # TODO: Maybe inmediate is the default?
     "hide_npc_dialog", 
@@ -22,9 +23,10 @@ static var inmediate = [ # TODO: Maybe inmediate is the default?
     "update_quest_item"
 ]
 
-func _init(new_script_data: Array, new_game: Screen) -> void:
+func _init(new_script_data: Array, game_instance: Screen) -> void:
     self.script_data = new_script_data
-    self.game = new_game
+    self.game = game_instance
+    self.script_calls = ScriptCalls.new(game_instance)
     self.pointer = 0
     self.run_next = false
     self.current_cond = false
@@ -41,12 +43,12 @@ func run() -> void:
     print("Executing line: ", self.pointer)
     print(line)
     self.pointer += 1
-    if self.game.has_method(line.cmd):
+    if self.script_calls.has_method(line.cmd):
         if line.has("args"):
             self._call_with_args(line.cmd, line.args)
         else:
-            self.game[line.cmd].call()
-        if Runner.inmediate.has(line.cmd):
+            self.script_calls[line.cmd].call()
+        if ScriptRunner.inmediate.has(line.cmd):
             self.run_next = true
     else:
         print("Unknown command: ", line.cmd)
@@ -63,7 +65,7 @@ func set_pointer(val: int) -> void:
     self.pointer = val
 
 func _call_with_args(cmd: StringName, args: Dictionary) -> void:
-    for method_info in self.game.get_method_list():
+    for method_info in self.script_calls.get_method_list():
         if method_info.name != cmd:
             continue
         var ordered_args: Array = []
@@ -72,6 +74,6 @@ func _call_with_args(cmd: StringName, args: Dictionary) -> void:
                 print("Missing argument '%s' for '%s'" % [arg_info.name, cmd])
                 return
             ordered_args.append(args[arg_info.name])
-        self.game.callv(cmd, ordered_args)
+        self.script_calls.callv(cmd, ordered_args)
         return
     print("Unknown command: %s" % cmd)

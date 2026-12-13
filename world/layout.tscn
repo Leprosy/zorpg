@@ -94,6 +94,5 @@ mesh = SubResource("PlaneMesh_gfkhe")
 surface_material_override/0 = SubResource("StandardMaterial3D_fyhu2")
 
 [node name="Floor4" type="MeshInstance3D" parent="."]
-visible = false
 mesh = SubResource("PlaneMesh_gfkhe")
 surface_material_override/0 = SubResource("ShaderMaterial_ai45w")

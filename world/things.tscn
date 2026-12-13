@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dna3p70giokes"]
+[gd_scene load_steps=15 format=3 uid="uid://dna3p70giokes"]
 
 [ext_resource type="Texture2D" uid="uid://ksc8yinmnao5" path="res://assets/img/map/thing3.png" id="1_0gyqg"]
 [ext_resource type="Texture2D" uid="uid://dg1j28nasxqk5" path="res://assets/img/map/thing1.png" id="2_0gyqg"]
@@ -60,6 +60,10 @@ albedo_texture = ExtResource("5_gh27h")
 texture_filter = 0
 billboard_mode = 1
 
+[sub_resource type="QuadMesh" id="QuadMesh_ui402"]
+material = SubResource("ShaderMaterial_eucra")
+size = Vector2(0.25, 0.5)
+
 [node name="Things" type="Node3D"]
 
 [node name="Thing1" type="MeshInstance3D" parent="."]
@@ -87,4 +91,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ui402")
 
 [node name="Thing5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0)
-mesh = SubResource("QuadMesh_vmnmm")
+visible = false
+mesh = SubResource("QuadMesh_ui402")
