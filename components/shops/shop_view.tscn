@@ -10,20 +10,27 @@ offset_right = 560.0
 offset_bottom = 412.0
 script = ExtResource("1_k805i")
 
-[node name="ShopInstance" type="Panel" parent="."]
-layout_mode = 2
-
 [node name="UI" type="Panel" parent="."]
 layout_mode = 2
 
-[node name="Close" type="Button" parent="UI"]
+[node name="ShopPanel" type="Panel" parent="UI"]
 layout_mode = 0
-offset_left = 472.0
-offset_top = 320.0
-offset_right = 520.0
-offset_bottom = 368.0
+offset_left = 556.0
+offset_right = 752.0
+offset_bottom = 388.0
+theme_type_variation = &"Z_Dialog"
+
+[node name="Close" type="Button" parent="UI/ShopPanel"]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 312.0
+offset_right = 124.0
+offset_bottom = 360.0
 theme_type_variation = &"Z_ButtonDialog"
 icon = ExtResource("1_w1tai")
 expand_icon = true
 
-[connection signal="pressed" from="UI/Close" to="." method="_on_close_pressed"]
+[node name="ShopInstance" type="Panel" parent="."]
+layout_mode = 2
+
+[connection signal="pressed" from="UI/ShopPanel/Close" to="." method="_on_close_pressed"]

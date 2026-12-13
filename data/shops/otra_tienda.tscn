@@ -1,9 +1,47 @@
-[gd_scene load_steps=2 format=3 uid="uid://ciqbgniqtjnry"]
+[gd_scene load_steps=3 format=3 uid="uid://ciqbgniqtjnry"]
 
 [ext_resource type="Texture2D" uid="uid://bful43sqfn7dg" path="res://assets/img/shops/shop2.png" id="1_ff5u4"]
+[ext_resource type="Script" uid="uid://c150wwebmc4i6" path="res://data/shops/otra_tienda.gd" id="1_o12rp"]
 
-[node name="Tienda" type="Panel"]
+[node name="OtraTienda" type="Panel"]
+script = ExtResource("1_o12rp")
 
 [node name="ShopBackground" type="Sprite2D" parent="."]
 position = Vector2(268, 192)
 texture = ExtResource("1_ff5u4")
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 36.0
+offset_right = 728.0
+offset_bottom = 60.0
+theme_type_variation = &"Z_DialogText"
+text = "La Botilleria"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 148.0
+offset_right = 736.0
+offset_bottom = 180.0
+theme_type_variation = &"Z_DialogText"
+text = "Comprar puchos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title3" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 96.0
+offset_right = 732.0
+offset_bottom = 136.0
+theme_type_variation = &"Z_DialogText"
+text = "Comprar un copete"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="Title2" to="." method="_on_title_2_gui_input"]
+[connection signal="gui_input" from="Title3" to="." method="_on_title_3_gui_input"]
