@@ -86,11 +86,7 @@ func if_confirm(yes: int, no: int) -> void:
         self.game.script_runner.set_pointer(no)
 
 func show_shop(id: String) -> void:
-    pass
-    #self.game.show_
-
-func hide_shop() -> void:
-    pass
+    self.game.load_shop(id)
 
 func exit_script() -> void:
     self.game.script_runner.set_pointer(-1)

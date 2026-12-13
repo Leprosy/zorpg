@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cjw7nosu4yuix"]
+[gd_scene load_steps=21 format=3 uid="uid://cjw7nosu4yuix"]
 
 [ext_resource type="Script" uid="uid://cahccvix1vocc" path="res://screens/game.gd" id="1_6ydpi"]
 [ext_resource type="Texture2D" uid="uid://cgegnmqr5hh1r" path="res://assets/img/icons/rem.png" id="2_3ciuf"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://uh72re3odpk6" path="res://data/maps/test_map.tscn" id="12_5qun0"]
 [ext_resource type="PackedScene" uid="uid://c1n1on7n7yp3d" path="res://components/chars/character_view.tscn" id="12_s1lue"]
 [ext_resource type="PackedScene" uid="uid://dtgtfrqvw07rn" path="res://components/quests/quest_view.tscn" id="13_w0xem"]
+[ext_resource type="PackedScene" uid="uid://5v37usofak0d" path="res://components/shops/shop_view.tscn" id="18_1vjtm"]
+[ext_resource type="Script" uid="uid://b52w0nmdjvvy5" path="res://components/shops/shop_view.gd" id="19_h1mhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nlyh"]
 border_width_left = 2
@@ -269,12 +271,9 @@ visible = false
 [node name="QuestView" parent="." instance=ExtResource("13_w0xem")]
 visible = false
 
-[node name="ShopView" type="PanelContainer" parent="."]
+[node name="ShopView" parent="." instance=ExtResource("18_1vjtm")]
 visible = false
-offset_left = 24.0
-offset_top = 28.0
-offset_right = 560.0
-offset_bottom = 412.0
+script = ExtResource("19_h1mhi")
 
 [connection signal="pressed" from="CommandButtons/Button7" to="." method="_on_button_7_pressed"]
 [connection signal="pressed" from="CommandButtons/Button8" to="." method="_on_button_8_pressed"]

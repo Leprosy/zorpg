@@ -41,16 +41,24 @@ func camera_shake(magnitude: float) -> void:
 func is_playing() -> bool:
     return $PC.visible and not self.is_scripting
 
+func get_data_instance(id: String, data_type: String):
+    var res = load ("res://data/%s/%s.tscn" % [data_type, id])
+    var inst = res.instantiate()
+    return inst
+
 func load_map(id: String) -> void:
     var map = $PC/VC/V/CurrentMap.get_children() as Array[GameMap]
     if len(map):
         map[0].queue_free()
-    var res = load("res://data/maps/%s.tscn" % id)
-    var inst = res.instantiate()
-    $PC/VC/V/CurrentMap.add_child(inst)
+    $PC/VC/V/CurrentMap.add_child(get_data_instance(id, "maps"))
     # Position of the party. TODO: this can come from map metadata?
     $PC/VC/V/Party.position.x = 0
     $PC/VC/V/Party.position.z = 0
+
+func load_shop(id: String) -> void:
+    $PC.hide()
+    $ShopView.open(get_data_instance(id, "shops"))
+    $ShopView.show()
 
 ## Movement functions
 func _on_forward_pressed() -> void:

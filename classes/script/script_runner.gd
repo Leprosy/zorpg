@@ -20,7 +20,8 @@ static var inmediate = [ # TODO: Maybe inmediate is the default?
     "has_quest_item",
     "has_quest_item_count",
     "add_quest_item",
-    "update_quest_item"
+    "update_quest_item",
+    "show_shop"
 ]
 
 func _init(new_script_data: Array, game_instance: Screen) -> void:

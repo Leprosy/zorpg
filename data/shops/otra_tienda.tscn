@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ciqbgniqtjnry"]
+
+[ext_resource type="Texture2D" uid="uid://bful43sqfn7dg" path="res://assets/img/shops/shop2.png" id="1_ff5u4"]
+
+[node name="Tienda" type="Panel"]
+
+[node name="ShopBackground" type="Sprite2D" parent="."]
+position = Vector2(268, 192)
+texture = ExtResource("1_ff5u4")

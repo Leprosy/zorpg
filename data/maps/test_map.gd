@@ -34,5 +34,11 @@ func _ready() -> void:
             { "cmd": "show_npc_dialog", "args": { "npc": 5, "title": "Super Taldo", "content": "Always a pleasure seeing you, friends!" } },
             { "cmd": "show_npc_dialog", "args": { "npc": 5, "title": "Super Taldo", "content": "¡OAW!" } },
             { "cmd": "hide_npc_dialog" },
+        ],
+        "-4x-3": [
+            { "cmd": "show_shop", "args": { "id": "tienda" } }
+        ],
+        "-4x-4": [
+            { "cmd": "show_shop", "args": { "id": "otra_tienda" } }
         ]
     }
